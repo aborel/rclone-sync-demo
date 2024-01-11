@@ -42,7 +42,7 @@ FROM renku/renkulab-py:3.10-0.18.1
 # USER ${NB_USER}
 
 USER root
-RUN mkdir /opt/ccf && chown -R 1000:100 /opt/ccf
+RUN ln -s ${HOME}/work/data/ccf /opt/ccf && chown -R 1000:100 /opt/ccf
 USER ${NB_USER}
 
 # install the python dependencies
