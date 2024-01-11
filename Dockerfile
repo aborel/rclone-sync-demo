@@ -41,6 +41,10 @@ FROM renku/renkulab-py:3.10-0.18.1
 #    vim
 # USER ${NB_USER}
 
+USER root
+RUN mkdir /opt/ccf && chown -R 1000:100 /opt/ccf
+USER ${NB_USER}
+
 # install the python dependencies
 COPY requirements.txt environment.yml /tmp/
 RUN mamba env update -q -f /tmp/environment.yml && \
@@ -49,4 +53,4 @@ RUN mamba env update -q -f /tmp/environment.yml && \
     mamba env export -n "root" && \
     rm -rf ${HOME}/.renku/venv
 
-COPY --from=builder ${HOME}/.renku/venv ${HOME}/.renku/venv
+COPY --from=builde r ${HOME}/.renku/venv ${HOME}/.renku/venv
